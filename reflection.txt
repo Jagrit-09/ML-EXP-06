@@ -1,0 +1,7 @@
+
+Reflection on hyperparameter tuning and bias-variance tradeoff:
+
+During hyperparameter tuning we observed that increasing n_estimators generally improved validation ROC AUC up to a point, after which returns diminished.
+Using deeper trees (larger max_depth) increased training performance but sometimes hurt validation scores, indicating overfitting. GridSearch gave a precise view of a few candidate values, while RandomizedSearch (with a broader range) found similar or slightly better hyperparameters faster.
+
+Stratified CV produced more stable validation AUC than non-stratified CV due to class imbalance; stratification ensures each fold preserves the target ratio so the model is tested on representative class mixes. Overall, best models balance tree complexity (depth) with ensemble size to reduce variance while maintaining low bias.
